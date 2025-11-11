@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>活動介紹網頁</title>
+<style>
+body {
+  font-family: "微軟正黑體";
+  background-color: #f8f9fa;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* 導覽列 */
+nav {
+  background-color: #4e73df;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* 小螢幕可自動換行 */
+}
+
+nav button {
+  background-color: white;
+  color: #4e73df;
+  border: none;
+  padding: 10px 20px;
+  margin: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+nav button:hover {
+  background-color: #2e59d9;
+  color: white;
+}
+
+/* 內容區 */
+.section {
+  display: none;
+  padding: 30px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.active {
+  display: block;
+}
+
+h2 {
+  color: #2e59d9;
+  font-size: 28px;
+}
+
+/* RWD 響應式設計 */
+@media (max-width: 768px) {
+  nav button {
+    width: 90%;
+    font-size: 18px;
+    margin: 6px 0;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 480px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  nav button {
+    width: 95%;
+    font-size: 16px;
+  }
+  .section {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <button onclick="showPage('event1')">🌊 淨灘活動</button>
+  <button onclick="showPage('event2')">🏐 排球比賽</button>
+  <button onclick="showPage('event3')">🎤 英語村體驗</button>
+</nav>
+
+<div id="event1" class="section active">
+  <h2>🌊 淨灘活動</h2>
+  <p>一起守護海洋！我們將前往大安海邊清理海灘垃圾，還有環保小知識闖關活動～</p>
+  <p>📅 時間：11月20日（週三）上午 9:00 - 12:00</p>
+</div>
+
+<div id="event2" class="section">
+  <h2>🏐 排球比賽</h2>
+  <p>展現團隊精神！參加校內排球友誼賽，為系上爭光！</p>
+  <p>📅 時間：11月25日（週一）下午 1:00 - 5:00</p>
+</div>
+
+<div id="event3" class="section">
+  <h2>🎤 英語村體驗</h2>
+  <p>在模擬國際機場、咖啡廳中練習英文對話，輕鬆又有趣～</p>
+  <p>📅 時間：12月2日（週一）上午 10:00 - 12:00</p>
+</div>
+
+<script>
+function showPage(id) {
+  let pages = document.getElementsByClassName('section');
+  for (let i = 0; i < pages.length; i++) {
+    pages[i].classList.remove('active');
+  }
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
